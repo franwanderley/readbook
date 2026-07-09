@@ -124,11 +124,12 @@ export default function BookDetailsPage() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
       {/* Header */}
-      <header className="border-b border-zinc-900 bg-zinc-950 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+      <header className="sticky top-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-7xl border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md rounded-2xl shadow-lg transition-all duration-200">
+        <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
           <Link
             href="/"
-            className="p-2 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 rounded-xl transition-colors"
+            className="p-2.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 rounded-xl transition-colors min-w-11 min-h-11 flex items-center justify-center"
+            aria-label="Voltar para o Dashboard"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -233,7 +234,7 @@ export default function BookDetailsPage() {
                       max={book.pageCount > 0 ? book.pageCount : undefined}
                       value={stoppedPageInput}
                       onChange={(e) => setStoppedPageInput(e.target.value)}
-                      className="block w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-zinc-100 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:text-sm mt-1.5"
+                      className="block w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-zinc-100 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm mt-1.5 transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -248,14 +249,14 @@ export default function BookDetailsPage() {
                     onChange={(e) => setNotesInput(e.target.value)}
                     placeholder="Escreva seus pensamentos sobre o capítulo de hoje (opcional)..."
                     rows={3}
-                    className="block w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-zinc-100 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:text-sm mt-1.5 resize-none"
+                    className="block w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-zinc-100 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 sm:text-sm mt-1.5 resize-none transition-all duration-200"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={logLoading}
-                  className="flex w-full justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-sm hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-emerald-500 disabled:opacity-50 transition-colors"
+                  className="flex w-full justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-emerald-950 shadow-sm hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-emerald-500 disabled:opacity-50 transition-colors"
                 >
                   {logLoading ? 'Registrando...' : 'Registrar Leitura'}
                 </button>

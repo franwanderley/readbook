@@ -55,11 +55,12 @@ export default function SearchPage() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
       {/* Header */}
-      <header className="border-b border-zinc-900 bg-zinc-950 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+      <header className="sticky top-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-7xl border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md rounded-2xl shadow-lg transition-all duration-200">
+        <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
           <Link
             href="/"
-            className="p-2 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 rounded-xl transition-colors"
+            className="p-2.5 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 rounded-xl transition-colors min-w-11 min-h-11 flex items-center justify-center"
+            aria-label="Voltar para o Dashboard"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -79,13 +80,13 @@ export default function SearchPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Pesquise por título, autor, assunto ou ISBN..."
-              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-zinc-100 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm"
+              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-12 pr-4 py-3 text-zinc-100 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm transition-all duration-200"
             />
           </div>
           <button
             type="submit"
             disabled={isValidating}
-            className="bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-zinc-950 font-semibold px-6 py-3 rounded-xl text-sm transition-colors flex items-center gap-1.5"
+            className="bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-emerald-950 font-bold px-6 py-3 rounded-xl text-sm transition-colors flex items-center gap-1.5"
           >
             {isValidating ? (
               <Loader2 className="w-4 h-4 animate-spin" />

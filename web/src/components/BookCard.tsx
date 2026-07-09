@@ -23,7 +23,10 @@ export function BookCard({ book, lastLog }: BookCardProps) {
     book.pageCount > 0 ? Math.min(100, Math.round((stoppedPage / book.pageCount) * 100)) : null;
 
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex gap-4 hover:border-zinc-700 transition-all shadow-md group">
+    <Link
+      href={`/books/${book.id}`}
+      className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex gap-4 hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300 transform hover:-translate-y-0.5 shadow-md group cursor-pointer"
+    >
       {/* Imagem de Capa do Livro */}
       <div className="w-20 h-28 relative bg-zinc-800 rounded-lg overflow-hidden shrink-0 flex items-center justify-center border border-zinc-800 shadow">
         {book.thumbnail ? (
@@ -71,14 +74,13 @@ export function BookCard({ book, lastLog }: BookCardProps) {
 
         {/* Link para painel de logs */}
         <div className="mt-3 flex justify-end">
-          <Link
-            href={`/books/${book.id}`}
-            className="text-xs text-emerald-400 hover:text-emerald-300 font-medium flex items-center gap-1 group-hover:underline"
+          <span
+            className="text-xs text-emerald-400 group-hover:text-emerald-300 font-medium flex items-center gap-1 group-hover:underline"
           >
             Ver Detalhes &rarr;
-          </Link>
+          </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

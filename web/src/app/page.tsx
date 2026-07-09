@@ -84,8 +84,8 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
       {/* Header */}
-      <header className="border-b border-zinc-900 bg-zinc-950 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <header className="sticky top-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-7xl border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md rounded-2xl shadow-lg transition-all duration-200">
+        <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-emerald-500/10 rounded-lg flex items-center justify-center border border-emerald-500/20 text-emerald-400">
               <BookOpen className="w-4 h-4" />
@@ -97,8 +97,9 @@ export default function Dashboard() {
             <span className="text-sm text-zinc-400 hidden sm:inline">Olá, <strong className="text-zinc-200">{user.name}</strong></span>
             <button
               onClick={handleLogout}
-              className="p-2 text-zinc-400 hover:text-red-400 hover:bg-zinc-900 rounded-xl transition-colors"
+              className="p-2.5 text-zinc-400 hover:text-red-400 hover:bg-zinc-900 rounded-xl transition-colors min-w-11 min-h-11 flex items-center justify-center"
               title="Sair"
+              aria-label="Sair da conta"
             >
               <LogOut className="w-5 h-5" />
             </button>
@@ -116,29 +117,41 @@ export default function Dashboard() {
           </div>
 
           {/* Goal Editor */}
-          <div className="flex items-center gap-3 bg-zinc-950/60 border border-zinc-800 px-4 py-2.5 rounded-xl self-start sm:self-auto">
+          <div className="flex items-center gap-3 bg-zinc-950/60 border border-zinc-800 px-4 py-2 rounded-xl self-start sm:self-auto min-h-12">
             <span className="text-xs sm:text-sm text-zinc-400">Meta Diária:</span>
             {isEditingGoal ? (
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <input
                   type="number"
                   min="1"
                   value={newGoal}
                   onChange={(e) => setNewGoal(Number(e.target.value))}
-                  className="w-14 bg-zinc-900 border border-zinc-700 rounded px-1.5 py-0.5 text-center text-zinc-100 focus:outline-none focus:border-emerald-500 text-sm"
+                  className="w-14 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-center text-zinc-100 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm transition-all duration-200"
                 />
-                <button onClick={handleSaveGoal} className="p-1 text-emerald-400 hover:bg-zinc-800 rounded">
+                <button
+                  onClick={handleSaveGoal}
+                  className="p-2 text-emerald-400 hover:bg-zinc-800 rounded-lg min-w-11 min-h-11 flex items-center justify-center transition-colors"
+                  aria-label="Confirmar nova meta"
+                >
                   <Check className="w-4 h-4" />
                 </button>
-                <button onClick={() => { setNewGoal(user.dailyGoal); setIsEditingGoal(false); }} className="p-1 text-red-400 hover:bg-zinc-800 rounded">
+                <button
+                  onClick={() => { setNewGoal(user.dailyGoal); setIsEditingGoal(false); }}
+                  className="p-2 text-red-400 hover:bg-zinc-800 rounded-lg min-w-11 min-h-11 flex items-center justify-center transition-colors"
+                  aria-label="Cancelar edição"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             ) : (
               <div className="flex items-center gap-2">
                 <strong className="text-sm sm:text-base text-zinc-200">{user.dailyGoal} páginas</strong>
-                <button onClick={() => setIsEditingGoal(true)} className="text-zinc-500 hover:text-emerald-400 transition-colors">
-                  <Edit2 className="w-3.5 h-3.5" />
+                <button
+                  onClick={() => setIsEditingGoal(true)}
+                  className="text-zinc-500 hover:text-emerald-400 p-2 hover:bg-zinc-800/80 rounded-lg min-w-11 min-h-11 flex items-center justify-center transition-all duration-200"
+                  aria-label="Editar meta diária"
+                >
+                  <Edit2 className="w-4 h-4" />
                 </button>
               </div>
             )}
@@ -157,7 +170,7 @@ export default function Dashboard() {
             </div>
             <Link
               href="/search"
-              className="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold px-4 py-2 rounded-xl text-sm shadow transition-colors"
+              className="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold px-4 py-2 rounded-xl text-sm shadow transition-colors"
             >
               <Plus className="w-4 h-4" />
               <span>Adicionar Livro</span>
