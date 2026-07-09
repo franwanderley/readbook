@@ -1,0 +1,35 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String       @id @default(uuid())
+  email        String       @unique
+  name         String
+  passwordHash String?      // Nulo caso use apenas login social
+  dailyGoal    Int          @default(15) // Meta de leitura diária
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  logs         ReadingLog[]
+
+  @@map("users")
+}
+
+model ReadingLog {
+  id           String   @id @default(uuid())
+  userId       String
+  googleBookId String   // ID do livro na Google Books API
+  stoppedPage  Int      // Página em que o usuário parou
+  pagesRead    Int      // Páginas lidas no dia (calculado no insert)
+  notes        String?  @db.Text
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reading_logs")
+}
