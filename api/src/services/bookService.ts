@@ -1,3 +1,5 @@
+import { fetchGoogleBooks, fetchGoogleBookDetails } from "../lib/googleBooks.js";
+
 export class BookService {
   async searchBooks(query: string) {
     if (!query || query.trim() === "") {
@@ -5,16 +7,7 @@ export class BookService {
     }
 
     try {
-      const apiKey = process.env.GOOGLE_API_KEY;
-      const baseUrl = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(query)}`;
-      const url = apiKey ? `${baseUrl}&key=${apiKey}` : baseUrl;
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`Google Books API returned status ${response.status}`);
-      }
-
-      const data = await response.json();
+      const data = await fetchGoogleBooks(query);
 
       // Formata a resposta antes de enviar ao frontend para manter limpo
       const items = (data.items || []).map((item: any) => ({
@@ -39,16 +32,7 @@ export class BookService {
     }
 
     try {
-      const apiKey = process.env.GOOGLE_API_KEY;
-      const baseUrl = `https://www.googleapis.com/books/v1/volumes/${encodeURIComponent(bookId)}`;
-      const url = apiKey ? `${baseUrl}?key=${apiKey}` : baseUrl;
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`Google Books API returned status ${response.status}`);
-      }
-
-      const data = await response.json();
+      const data = await fetchGoogleBookDetails(bookId);
 
       return {
         id: data.id,
