@@ -23,3 +23,35 @@ export type SignUpInput = z.infer<typeof signUpSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type GoogleLoginInput = z.infer<typeof googleLoginSchema>;
 export type UpdateGoalInput = z.infer<typeof updateGoalSchema>;
+
+export const authSuccessResponseSchema = z.object({
+  user: z.object({
+    id: z.string().uuid(),
+    email: z.string().email(),
+    name: z.string(),
+    dailyGoal: z.number().int(),
+  }),
+  token: z.string(),
+});
+
+export const updateGoalResponseSchema = z.object({
+  user: z.object({
+    id: z.string().uuid(),
+    email: z.string().email(),
+    name: z.string(),
+    dailyGoal: z.number().int(),
+  }),
+});
+
+export const meResponseSchema = z.object({
+  user: z.object({
+    id: z.string().uuid(),
+    email: z.string().email(),
+    name: z.string(),
+  }),
+});
+
+export const errorResponseSchema = z.object({
+  success: z.boolean(),
+  error: z.string(),
+});

@@ -10,7 +10,7 @@ import { Heatmap } from '@/components/Heatmap';
 import { BookCard } from '@/components/BookCard';
 
 // Subcomponente otimizado para carregar de forma paralela os dados e histórico de cada livro
-function TrackedBookItem({ googleBookId }: { googleBookId: string }) {
+function TrackedBookItem({ googleBookId }: Readonly<{ googleBookId: string }>) {
   const { data: book, error: bookErr } = useSWR(api.getDetailsUrl(googleBookId));
   const { data: history, error: histErr } = useSWR(api.getHistoryUrl(googleBookId));
 
@@ -83,7 +83,6 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
-      {/* Header */}
       <header className="sticky top-4 z-30 mx-auto w-[calc(100%-2rem)] max-w-7xl border border-zinc-800/80 bg-zinc-950/70 backdrop-blur-md rounded-2xl shadow-lg transition-all duration-200">
         <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">

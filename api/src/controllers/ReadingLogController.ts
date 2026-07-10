@@ -1,8 +1,20 @@
-import { FastifyRequest, FastifyReply } from 'fastify';
+import { FastifyRequest, FastifyReply, RawServerDefault, RawRequestDefaultExpression, FastifySchema, RouteGenericInterface } from 'fastify';
+import { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { BaseController } from './BaseController.js';
 import { ReadingLogService } from '../services/readingLogService.js';
 import { UserRepository } from '../repositories/UserRepository.js';
-import { createLogSchema } from '../validators/readingLog.schema.js';
+import { CreateLogInput, getHistoryParamsSchema } from '../validators/readingLog.schema.js';
+import { z } from 'zod';
+
+type ZodRequest<T extends RouteGenericInterface> = FastifyRequest<
+  T,
+  RawServerDefault,
+  RawRequestDefaultExpression<RawServerDefault>,
+  FastifySchema,
+  ZodTypeProvider
+>;
+
+type GetHistoryParams = z.infer<typeof getHistoryParamsSchema>;
 
 export class ReadingLogController extends BaseController {
   constructor(
@@ -12,16 +24,16 @@ export class ReadingLogController extends BaseController {
     super();
   }
 
-  async create(request: FastifyRequest, reply: FastifyReply) {
+  async create(request: ZodRequest<{ Body: CreateLogInput }>, reply: FastifyReply) {
     try {
       const userPayload = request.user as { id: string };
-      const body = createLogSchema.parse(request.body);
+      const { googleBookId, stoppedPage, notes } = request.body;
 
       const log = await this.readingLogService.createLog(
         userPayload.id,
-        body.googleBookId,
-        body.stoppedPage,
-        body.notes
+        googleBookId,
+        stoppedPage,
+        notes
       );
 
       return this.handleSuccess(reply, log, 201);
@@ -30,7 +42,7 @@ export class ReadingLogController extends BaseController {
     }
   }
 
-  async getHeatmap(request: FastifyRequest, reply: FastifyReply) {
+  async getHeatmap(request: ZodRequest<{}>, reply: FastifyReply) {
     try {
       const userPayload = request.user as { id: string };
       
@@ -47,10 +59,10 @@ export class ReadingLogController extends BaseController {
     }
   }
 
-  async getBookHistory(request: FastifyRequest, reply: FastifyReply) {
+  async getBookHistory(request: ZodRequest<{ Params: GetHistoryParams }>, reply: FastifyReply) {
     try {
       const userPayload = request.user as { id: string };
-      const { googleBookId } = request.params as { googleBookId: string };
+      const { googleBookId } = request.params;
 
       const history = await this.readingLogService.getBookHistory(userPayload.id, googleBookId);
       
@@ -60,7 +72,7 @@ export class ReadingLogController extends BaseController {
     }
   }
 
-  async getTrackedBooks(request: FastifyRequest, reply: FastifyReply) {
+  async getTrackedBooks(request: ZodRequest<{}>, reply: FastifyReply) {
     try {
       const userPayload = request.user as { id: string };
       const bookIds = await this.readingLogService.getTrackedBookIds(userPayload.id);

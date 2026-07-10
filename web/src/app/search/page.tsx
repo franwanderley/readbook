@@ -1,20 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, SubmitEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import useSWR from 'swr';
 import Image from 'next/image';
 import { ArrowLeft, Search, BookOpen, Loader2 } from 'lucide-react';
 import { api } from '@/services/api';
-
-interface SearchBook {
-  id: string;
-  title: string;
-  authors: string[];
-  thumbnail: string | null;
-  pageCount: number;
-}
+import { Book } from '@/interfaces';
 
 export default function SearchPage() {
   const router = useRouter();
@@ -32,12 +25,11 @@ export default function SearchPage() {
     }
   }, [router]);
 
-  // Consome a rota do proxy de busca usando SWR
   const { data: books, error, isValidating } = useSWR(
     authChecked && searchQuery ? api.getSearchUrl(searchQuery) : null
   );
 
-  const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSearchSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (searchInput.trim() !== '') {
       setSearchQuery(searchInput.trim());
@@ -110,7 +102,7 @@ export default function SearchPage() {
             </div>
           )}
 
-          {books && books.length === 0 && (
+          {books?.length === 0 && (
             <div className="text-center py-12 text-zinc-500 text-sm">
               Nenhum livro encontrado para &quot;{searchQuery}&quot;. Tente outros termos.
             </div>
@@ -131,7 +123,7 @@ export default function SearchPage() {
               </h3>
               
               <div className="grid grid-cols-1 gap-4">
-                {books.map((book: SearchBook) => (
+                {books.map((book: Book) => (
                   <div
                     key={book.id}
                     className="bg-zinc-900 border border-zinc-800/80 rounded-2xl p-4 flex gap-4 hover:border-zinc-700/80 transition-all shadow-sm"

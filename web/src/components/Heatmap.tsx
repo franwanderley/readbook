@@ -1,20 +1,9 @@
 'use client';
 
 import React, { useMemo } from 'react';
+import { HeatmapProps, HeatmapDay } from '@/interfaces';
 
-interface HeatmapDay {
-  date: string; // YYYY-MM-DD
-  totalPages: number;
-  goalMet: boolean;
-}
-
-interface HeatmapProps {
-  data: HeatmapDay[];
-  dailyGoal: number;
-}
-
-export function Heatmap({ data = [], dailyGoal }: HeatmapProps) {
-  // Mapeia os dados por string de data para busca O(1)
+export function Heatmap({ data = [], dailyGoal }: Readonly<HeatmapProps>) {
   const dataMap = useMemo(() => {
     const map = new Map<string, HeatmapDay>();
     data.forEach((day) => {
@@ -23,26 +12,21 @@ export function Heatmap({ data = [], dailyGoal }: HeatmapProps) {
     return map;
   }, [data]);
 
-  // Gera a lista das últimas 53 semanas (371 dias) para garantir alinhamento visual de domingo a sábado
   const weeks = useMemo(() => {
     const dates: Date[] = [];
     const today = new Date();
     
-    // Encontra o domingo da semana de 52 semanas atrás (364 dias atrás + deslocamento para o domingo anterior)
     const startDate = new Date();
     startDate.setDate(today.getDate() - 364);
     const dayOfWeek = startDate.getDay();
-    startDate.setDate(startDate.getDate() - dayOfWeek); // Alinha no Domingo anterior
-
-    // Preenche as datas até hoje (garante 53 semanas completas)
+    startDate.setDate(startDate.getDate() - dayOfWeek);
     const currentDate = new Date(startDate);
-    // 53 semanas * 7 dias = 371 dias
+    
     for (let i = 0; i < 371; i++) {
       dates.push(new Date(currentDate));
       currentDate.setDate(currentDate.getDate() + 1);
     }
 
-    // Divide em colunas de 7 dias (semanas)
     const groupedWeeks: Date[][] = [];
     for (let i = 0; i < dates.length; i += 7) {
       groupedWeeks.push(dates.slice(i, i + 7));
@@ -104,11 +88,10 @@ export function Heatmap({ data = [], dailyGoal }: HeatmapProps) {
 
       <div className="w-full overflow-x-auto select-none py-2 scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent">
         <div className="min-w-175 flex flex-col gap-1 pr-4">
-          {/* Labels de Meses */}
           <div className="flex text-[11px] text-zinc-500 h-5 relative pl-7">
             {monthLabels.map((label, idx) => (
               <span
-                key={idx}
+                key={`${idx}-${label.text}`}
                 className="absolute"
                 style={{ left: `${28 + label.index * 13}px` }}
               >
@@ -125,10 +108,9 @@ export function Heatmap({ data = [], dailyGoal }: HeatmapProps) {
               <span>Sáb</span>
             </div>
 
-            {/* Grid do Heatmap */}
             <div className="flex gap-1">
               {weeks.map((week, weekIdx) => (
-                <div key={weekIdx} className="flex flex-col gap-1">
+                <div key={`${weekIdx}-${week[0]}`} className="flex flex-col gap-1">
                   {week.map((day) => {
                     const dateStr = day.toISOString().slice(0, 10);
                     return (
@@ -148,7 +130,6 @@ export function Heatmap({ data = [], dailyGoal }: HeatmapProps) {
         </div>
       </div>
 
-      {/* Legenda */}
       <div className="flex justify-between items-center text-xs text-zinc-500 pt-2 border-t border-zinc-800/60">
         <span>Legenda baseada na sua meta de {dailyGoal} páginas:</span>
         <div className="flex items-center gap-1.5">
