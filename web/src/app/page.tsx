@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import useSWR from 'swr';
@@ -106,16 +106,13 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
-        {/* Welcome Section & Goal Editor */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-zinc-900 border border-zinc-800 p-6 rounded-2xl shadow-md">
           <div className="flex flex-col">
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-100">Seu Dashboard</h2>
             <p className="text-sm text-zinc-400">Acompanhe seu hábito de leitura diária.</p>
           </div>
 
-          {/* Goal Editor */}
           <div className="flex items-center gap-3 bg-zinc-950/60 border border-zinc-800 px-4 py-2 rounded-xl self-start sm:self-auto min-h-12">
             <span className="text-xs sm:text-sm text-zinc-400">Meta Diária:</span>
             {isEditingGoal ? (
@@ -157,10 +154,8 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Heatmap Section */}
         <Heatmap data={heatmapData || []} dailyGoal={user.dailyGoal} />
 
-        {/* Book shelf list */}
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div className="flex flex-col">

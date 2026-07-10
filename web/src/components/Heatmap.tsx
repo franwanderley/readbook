@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import { useMemo, useState, useRef, useEffect } from 'react';
 import { Check, Calendar, HelpCircle } from 'lucide-react';
 import { HeatmapProps, HeatmapDay } from '@/interfaces';
 
@@ -50,6 +50,17 @@ const renderWeekCircle = (status: DailyStatus, pages: number) => {
 
 export function Heatmap({ data = [], dailyGoal }: Readonly<HeatmapProps>) {
   const [viewMode, setViewMode] = useState<'week' | 'month' | 'year'>('year');
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (viewMode === 'year' && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const timer = setTimeout(() => {
+        container.scrollLeft = container.scrollWidth;
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [viewMode]);
 
   const dataMap = useMemo(() => {
     const map = new Map<string, HeatmapDay>();
@@ -312,7 +323,7 @@ export function Heatmap({ data = [], dailyGoal }: Readonly<HeatmapProps>) {
 
         {/* --- VIEW: ANUAL (Heatmap clássico de 53 semanas) --- */}
         {viewMode === 'year' && (
-          <div className="w-full overflow-x-auto select-none py-1 scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent">
+          <div ref={scrollContainerRef} className="w-full overflow-x-auto select-none py-1 scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-transparent">
             <div className="min-w-175 flex flex-col gap-1 pr-4">
               {/* Rótulos dos Meses */}
               <div className="flex text-[11px] text-zinc-500 h-5 relative pl-7">

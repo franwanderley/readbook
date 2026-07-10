@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, SubmitEvent } from 'react';
+import { useState, useEffect, SubmitEvent } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
 import useSWR from 'swr';

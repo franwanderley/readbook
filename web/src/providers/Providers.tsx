@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import { SWRConfig } from 'swr';
 
