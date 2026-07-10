@@ -116,17 +116,25 @@ server.setErrorHandler((error: FastifyError, request, reply) => {
 });
 
 // Inicialização do Servidor
-const start = async () => {
-  try {
-    await server.listen({ port: config.server.port, host: "0.0.0.0" });
-    console.log(`[Server] Running at http://localhost:${config.server.port}`);
-    console.log(
-      `[Swagger Docs] Available at http://localhost:${config.server.port}/docs`,
-    );
-  } catch (err) {
-    server.log.error(err);
-    process.exit(1);
-  }
-};
+if (process.env.NODE_ENV !== "production") {
+  const start = async () => {
+    try {
+      await server.listen({ port: config.server.port, host: "0.0.0.0" });
+      console.log(`[Server] Running at http://localhost:${config.server.port}`);
+      console.log(
+        `[Swagger Docs] Available at http://localhost:${config.server.port}/docs`,
+      );
+    } catch (err) {
+      server.log.error(err);
+      process.exit(1);
+    }
+  };
+  
+  start();
+}
 
-start();
+// Exportar handler para a Vercel
+export default async (req: any, res: any) => {
+  await server.ready();
+  server.server.emit("request", req, res);
+};

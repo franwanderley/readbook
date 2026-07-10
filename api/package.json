@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev"
+    "prisma:migrate": "prisma migrate dev",
+    "vercel-build": "prisma generate"
   },
   "dependencies": {
     "@fastify/cors": "^10.0.0",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.11.24",
+    "@vercel/node": "^5.8.23",
     "pino-pretty": "^11.0.0",
     "prisma": "^5.10.0",
     "tsx": "^4.7.1",
